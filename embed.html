@@ -1,0 +1,2128 @@
+﻿<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pattaraporn Noosawat | Creative Portfolio Showcase</title>
+  <meta name="description" content="Personal Portfolio of Pattaraporn Noosawat (Tata), a Creative Design student at RMUTI. Inspired by Honkai: Star Rail aesthetics featuring custom artwork, academic performance, and design projects.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS (Animate on Scroll) CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            galaxy: {
+              deep: '#060212',
+              purple: '#15092a',
+              lavender: '#b19ffb',
+              neon: '#d946ef',
+              gold: '#ffd875'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS -->
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&family=Kanit:wght@300;400;500;600&display=swap');
+
+/* Color Variables */
+:root {
+  /* Dark Mode (Default) */
+  --bg-deep: #060212;
+  --bg-nebula: radial-gradient(circle at 50% 50%, #15092a 0%, #060212 100%);
+  --card-bg: rgba(18, 9, 36, 0.45);
+  --card-bg-hover: rgba(26, 13, 50, 0.65);
+  --card-border: rgba(168, 85, 247, 0.25);
+  --card-border-glow: rgba(217, 70, 239, 0.6);
+  --text-primary: #f3ebff;
+  --text-secondary: #c0b3df;
+  --accent-purple: #a855f7;
+  --accent-neon: #d946ef;
+  --accent-gold: #ffd875;
+  --accent-gold-rgb: 255, 216, 117;
+  --accent-purple-rgb: 168, 85, 247;
+  --glow-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+  --hud-line: rgba(168, 85, 247, 0.15);
+  
+  --font-hud: 'Orbitron', sans-serif;
+  --font-body: 'Outfit', 'Kanit', sans-serif;
+}
+
+:root.light {
+  /* Light Mode */
+  --bg-deep: #f6f3fc;
+  --bg-nebula: radial-gradient(circle at 50% 50%, #ffffff 0%, #ebe2ff 100%);
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --card-bg-hover: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(139, 92, 246, 0.2);
+  --card-border-glow: rgba(139, 92, 246, 0.5);
+  --text-primary: #170b30;
+  --text-secondary: #564a73;
+  --accent-purple: #7c3aed;
+  --accent-neon: #db2777;
+  --accent-gold: #c28800;
+  --accent-gold-rgb: 194, 136, 0;
+  --accent-purple-rgb: 124, 58, 237;
+  --glow-shadow: 0 0 15px rgba(124, 58, 237, 0.15);
+  --hud-line: rgba(124, 58, 237, 0.1);
+}
+
+/* Global Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none; /* Hide default cursor to use custom cursor */
+}
+
+@media (max-width: 1024px) {
+  * {
+    cursor: auto; /* Fallback for touch devices */
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  background-image: var(--bg-nebula);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-purple), var(--accent-neon));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-neon);
+}
+
+/* Background Canvas & Particles */
+#galaxy-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Custom Cursor Trail */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-neon);
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.15s, height 0.15s;
+  box-shadow: 0 0 10px var(--accent-neon), 0 0 20px var(--accent-neon);
+}
+
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--accent-purple);
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out, border-color 0.3s ease;
+}
+
+.cursor-outline::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--accent-gold);
+  transform: rotate(45deg);
+}
+
+/* Custom cursor interaction states */
+.cursor-hover .cursor-dot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 15px var(--accent-gold);
+}
+
+.cursor-hover .cursor-outline {
+  width: 50px;
+  height: 50px;
+  border-color: var(--accent-gold);
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+/* Loading Screen */
+#loader-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #05020c;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s;
+}
+
+#loader-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.star-rail-loader {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.loader-orbit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(168, 85, 247, 0.3);
+  border-radius: 50%;
+  animation: spin 8s linear infinite;
+}
+
+.loader-planet {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  top: -8px;
+  left: calc(50% - 8px);
+  box-shadow: 0 0 15px var(--accent-gold);
+}
+
+.loader-center {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  border: 2px solid var(--accent-purple);
+  transform: rotate(45deg);
+  animation: pulse-glow 2s infinite alternate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-center::before {
+  content: '◇';
+  color: var(--accent-gold);
+  font-size: 24px;
+  transform: rotate(-45deg);
+}
+
+/* Glassmorphism Cards */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-panel:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-glow);
+  box-shadow: var(--glow-shadow);
+}
+
+/* Star Rail UI Details */
+.sr-header-tag {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sr-header-tag::before {
+  content: '◆';
+  font-size: 0.6rem;
+  color: var(--accent-gold);
+}
+
+.sr-title {
+  position: relative;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sr-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-gold), transparent);
+}
+
+.sr-bracket {
+  position: relative;
+}
+.sr-bracket::before, .sr-bracket::after {
+  color: var(--accent-purple);
+  opacity: 0.7;
+  font-family: var(--font-hud);
+  font-weight: 300;
+}
+.sr-bracket::before { content: '[ '; }
+.sr-bracket::after { content: ' ]'; }
+
+/* Avatar Glowing Outer Ring */
+.avatar-ring-container {
+  position: relative;
+  padding: 12px;
+}
+
+.avatar-ring-outer {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--accent-purple);
+  border-radius: 50%;
+  animation: spin 30s linear infinite;
+}
+
+.avatar-ring-inner {
+  position: absolute;
+  inset: 6px;
+  border: 2px solid transparent;
+  border-top-color: var(--accent-gold);
+  border-bottom-color: var(--accent-neon);
+  border-radius: 50%;
+  animation: spin 15s linear infinite reverse;
+}
+
+/* Parallax aurora layer */
+.purple-aurora {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(217, 70, 239, 0.05) 50%, transparent 100%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: float-slow 20s ease-in-out infinite alternate;
+}
+
+/* Star Rail Timeline */
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 16px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-purple) 0%, var(--accent-neon) 50%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+  .timeline-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.timeline-diamond {
+  position: absolute;
+  top: 24px;
+  left: 7px;
+  width: 20px;
+  height: 20px;
+  background: var(--bg-deep);
+  border: 2px solid var(--accent-gold);
+  transform: rotate(45deg);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(var(--accent-gold-rgb), 0.5);
+}
+
+.timeline-diamond::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent-neon);
+  transform: rotate(-45deg);
+  animation: pulse-glow 1.5s infinite alternate;
+}
+
+@media (min-width: 768px) {
+  .timeline-diamond {
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+  }
+}
+
+
+/* Skills Progress Ring styling */
+.skill-ring {
+  transform: rotate(-90deg);
+}
+
+.skill-ring-circle-bg {
+  fill: none;
+  stroke: rgba(168, 85, 247, 0.1);
+  stroke-width: 8;
+}
+
+.skill-ring-circle {
+  fill: none;
+  stroke: url(#skillGrad);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+.skill-ring-circle.active {
+  /* Offset is controlled via JS */
+}
+
+/* Neon Glow Buttons */
+.btn-neon {
+  position: relative;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--accent-purple);
+  padding: 0.75rem 2rem;
+  font-family: var(--font-hud);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(217, 70, 239, 0.2), transparent);
+  transition: all 0.5s ease;
+  z-index: -1;
+}
+
+.btn-neon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-purple);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: -2;
+}
+
+.btn-neon:hover {
+  border-color: var(--accent-neon);
+  box-shadow: 0 0 15px var(--accent-purple), inset 0 0 8px rgba(168, 85, 247, 0.5);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-neon:hover::before {
+  left: 100%;
+}
+
+.btn-neon:hover::after {
+  opacity: 0.15;
+}
+
+/* Secondary Golden Button */
+.btn-gold {
+  position: relative;
+  background: transparent;
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  padding: 0.75rem 2rem;
+  font-family: var(--font-hud);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.btn-gold:hover {
+  background: var(--accent-gold);
+  color: #0c061a;
+  box-shadow: 0 0 15px rgba(var(--accent-gold-rgb), 0.6);
+  transform: translateY(-2px);
+}
+
+/* Star Rail Corner Elements */
+.hud-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--accent-gold);
+  pointer-events: none;
+}
+.hud-corner-tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.hud-corner-tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+.hud-corner-bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+.hud-corner-br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+/* Timeline Card Specific corner brackets */
+.sr-card-brackets {
+  position: absolute;
+  inset: 0;
+  border-left: 2px solid var(--accent-purple);
+  border-right: 2px solid var(--accent-purple);
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.sr-card-brackets::before, .sr-card-brackets::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  width: 12px;
+  background: var(--accent-purple);
+}
+
+.sr-card-brackets::before { top: 0; left: 0; }
+.sr-card-brackets::after { bottom: 0; right: 0; }
+
+/* Custom Keyframe Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(var(--accent-purple-rgb), 0.3);
+    opacity: 0.7;
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(var(--accent-purple-rgb), 0.8), 0 0 30px rgba(var(--accent-neon-rgb), 0.5);
+    opacity: 1;
+  }
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-15px) rotate(3deg) scale(1.05); }
+  100% { transform: translateY(10px) rotate(-2deg) scale(0.95); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.star-blink {
+  animation: blink 3s ease-in-out infinite;
+}
+
+/* Typing Cursor Effect */
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  background: var(--accent-neon);
+  margin-left: 4px;
+  animation: blink 0.8s infinite;
+}
+
+/* Active Navigation Item Glow */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '◆';
+  font-size: 0.4rem;
+  color: var(--accent-gold);
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.3s ease;
+  text-shadow: 0 0 5px var(--accent-gold);
+}
+
+.nav-link.active {
+  color: var(--accent-gold);
+}
+
+.nav-link.active::after {
+  transform: translateX(-50%) scale(1);
+}
+
+/* Chart Canvas wrapper */
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+/* Masonry / Grid Item Overlay hover */
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(12, 6, 26, 0.95) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+}
+
+.gallery-card:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-img {
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.gallery-card:hover .gallery-img {
+  transform: scale(1.08);
+}
+
+</style>
+</head>
+<body class="relative min-h-screen text-white select-none">
+
+  <!-- Interactive Custom Cursor -->
+  <div class="cursor-dot hidden lg:block"></div>
+  <div class="cursor-outline hidden lg:block"></div>
+
+  <!-- Space Warp Loading Screen -->
+  <div id="loader-screen">
+    <div class="star-rail-loader mb-6">
+      <div class="loader-orbit"></div>
+      <div class="loader-planet"></div>
+      <div class="loader-center"></div>
+    </div>
+    <div class="text-center font-mono">
+      <h3 class="text-galaxy-gold text-sm tracking-[0.3em] font-bold uppercase mb-2">Connecting to Astral Express</h3>
+      <p class="text-xs text-purple-400 opacity-60 animate-pulse">Initializing Interface...</p>
+    </div>
+  </div>
+
+  <!-- Cosmic Particle & Starfield Background -->
+  <canvas id="galaxy-canvas"></canvas>
+
+  <!-- Aurora Backdrop Glow Effects -->
+  <div class="purple-aurora top-10 left-5"></div>
+  <div class="purple-aurora bottom-20 right-10"></div>
+  <div class="purple-aurora top-[40%] right-[20%]"></div>
+
+  <!-- Scrolling Progress Bar -->
+  <div class="fixed top-0 left-0 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-400 z-50 transition-all duration-100" id="scroll-bar" style="width: 0%"></div>
+
+  <!-- Fixed Translucent Floating Navbar -->
+  <nav id="main-navbar" class="fixed top-0 left-0 w-full py-5 z-40 transition-all duration-300 backdrop-blur-md border-b border-white/5 bg-galaxy-deep/30">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <!-- Logo Branding -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <span class="font-mono text-galaxy-gold font-bold tracking-wider text-lg">TATA <span class="text-xs text-galaxy-neon font-light">◇ ART</span></span>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <div class="hidden lg:flex items-center gap-8 font-mono text-sm tracking-wider">
+        <a href="#hero" class="nav-link text-[#c0b3df] hover:text-white py-1">Home</a>
+        <a href="#about" class="nav-link text-[#c0b3df] hover:text-white py-1">About</a>
+        <a href="#education" class="nav-link text-[#c0b3df] hover:text-white py-1">Education</a>
+        <a href="#performance" class="nav-link text-[#c0b3df] hover:text-white py-1">Performance</a>
+        <a href="#skills" class="nav-link text-[#c0b3df] hover:text-white py-1">Skills</a>
+        <a href="#gallery" class="nav-link text-[#c0b3df] hover:text-white py-1">Gallery</a>
+        <a href="#contact" class="nav-link text-[#c0b3df] hover:text-white py-1">Contact</a>
+      </div>
+
+      <!-- Action Utilities -->
+      <div class="flex items-center gap-4">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center border border-purple-500/20 bg-white/5 hover:bg-white/10 transition-colors text-galaxy-gold" aria-label="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+
+        <!-- Mobile Menu Trigger (Simple Toggle helper) -->
+        <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center border border-purple-500/20 bg-white/5 text-[#c0b3df] hover:text-white" aria-label="Toggle Menu" onclick="document.getElementById('mobile-drawer').classList.toggle('translate-x-0')">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed top-0 right-0 w-80 h-full bg-[#090514]/95 border-l border-purple-500/20 z-50 flex flex-col p-8 transition-transform duration-300 translate-x-full backdrop-blur-xl">
+    <div class="flex justify-between items-center mb-12">
+      <span class="font-mono text-galaxy-gold font-bold">MENU</span>
+      <button class="w-10 h-10 rounded-full flex items-center justify-center border border-purple-500/20 text-[#c0b3df] hover:text-white" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="flex flex-col gap-6 font-mono text-lg" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">
+      <a href="#hero" class="text-[#c0b3df] hover:text-white flex items-center gap-3"><span>◆</span> Home</a>
+      <a href="#about" class="text-[#c0b3df] hover:text-white flex items-center gap-3"><span>◆</span> About Me</a>
+      <a href="#education" class="text-[#c0b3df] hover:text-white flex items-center gap-3"><span>◆</span> Education</a>
+      <a href="#performance" class="text-[#c0b3df] hover:text-white flex items-center gap-3"><span>◆</span> Performance</a>
+      <a href="#skills" class="text-[#c0b3df] hover:text-white flex items-center gap-3"><span>◆</span> Skills</a>
+      <a href="#gallery" class="text-[#c0b3df] hover:text-white flex items-center gap-3"><span>◆</span> Gallery</a>
+      <a href="#contact" class="text-[#c0b3df] hover:text-white flex items-center gap-3"><span>◆</span> Contact</a>
+    </div>
+    <div class="mt-auto border-t border-purple-500/10 pt-6 text-center text-xs text-purple-400/50 font-mono">
+      ASTRA EXPRESS STATION // 0292-X
+    </div>
+  </div>
+
+
+
+  <!-- 1. Hero Section -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+      
+      <!-- Left Hero Details -->
+      <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1" data-aos="fade-right">
+        <div class="sr-header-tag mb-4">Creative Design Student</div>
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 uppercase">
+          Pattaraporn <br class="hidden md:inline">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-galaxy-lavender via-purple-400 to-galaxy-neon">Noosawat</span>
+        </h1>
+        <div class="font-mono text-lg md:text-xl text-[#c0b3df] mb-8 min-h-[32px]">
+          <span id="type-text"></span><span class="typing-cursor">|</span>
+        </div>
+        <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+          <a href="#gallery" class="btn-neon">View Portfolio</a>
+          <a href="#contact" class="btn-gold">Contact Me</a>
+        </div>
+      </div>
+      
+      <!-- Right Hero Profile Container -->
+      <div class="lg:col-span-5 flex justify-center order-1 lg:order-2" data-aos="zoom-in" data-aos-delay="200">
+        <div class="avatar-ring-container max-w-[340px] md:max-w-[400px] w-full">
+          <div class="avatar-ring-outer"></div>
+          <div class="avatar-ring-inner"></div>
+          <div class="rounded-full overflow-hidden border-4 border-purple-500/20 shadow-2xl relative bg-galaxy-deep/40 aspect-square">
+            <!-- Neon Aura Ring Glow -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-galaxy-neon/20 via-transparent to-galaxy-gold/20 mix-blend-overlay z-10 pointer-events-none"></div>
+            <!-- Portrait Image -->
+            <img src="assets/avatar.jpg" alt="Pattaraporn Noosawat Portrait" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD bottom indicators -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none animate-bounce z-10 text-galaxy-gold text-[10px] tracking-[0.2em] font-mono">
+      <span>SCROLL DOWN</span>
+      <span class="text-xs">▼</span>
+    </div>
+  </section>
+
+  <!-- 2. About Me Section -->
+  <section id="about" class="relative py-24 border-t border-purple-500/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="mb-16 text-center md:text-left" data-aos="fade-up">
+        <div class="sr-header-tag">Overview</div>
+        <h2 class="text-3xl md:text-4xl font-bold sr-title">About Me</h2>
+      </div>
+
+      <!-- Main Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text intro -->
+        <div class="lg:col-span-5 flex flex-col gap-6" data-aos="fade-right">
+          <div class="glass-panel p-8 relative">
+            <div class="hud-corner hud-corner-tl"></div>
+            <div class="hud-corner hud-corner-tr"></div>
+            <div class="hud-corner hud-corner-bl"></div>
+            <div class="hud-corner hud-corner-br"></div>
+            <h3 class="font-mono text-xl text-galaxy-gold mb-4 flex items-center gap-3">
+              <span>◆</span> Introduction
+            </h3>
+            <p class="text-galaxy-lavender text-sm leading-relaxed mb-4">
+              สวัสดีค่ะ! ชื่อ <strong class="text-white">ตาต้า (นางสาวภัทราพร หนูสวัสดิ์)</strong> อายุ 20 ปี นักศึกษาสาขาการออกแบบสร้างสรรค์ ชั้นปีที่ 2 ผู้มีความหลงใหลในความสมดุลระหว่างศิลปะและการจัดวางองค์ประกอบศิลป์ 
+            </p>
+            <p class="text-galaxy-lavender text-sm leading-relaxed">
+              เป้าหมายของฉันคือการดึงเอาความฝันและจินตนาการมาสร้างสรรค์ผลงานที่สามารถกระตุ้นความรู้สึกและมีปฏิสัมพันธ์ร่วมกับผู้คน เพื่อมอบประสบการณ์การออกแบบที่หรูหรา น่าจดจำ และตอบโจทย์วิถีชีวิตยุคใหม่
+            </p>
+          </div>
+        </div>
+
+        <!-- Glassmorphism Cards Details Grid -->
+        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6" data-aos="fade-left" data-aos-delay="200">
+          
+          <!-- Card 1: Personal profile -->
+          <div class="glass-panel p-6 relative flex gap-4 items-start interactive-card">
+            <div class="w-10 h-10 rounded bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-galaxy-gold shrink-0">
+              <i class="fa-regular fa-user"></i>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs text-purple-400 mb-1 uppercase tracking-wider">Profile Info</h4>
+              <p class="text-sm font-semibold mb-1">นางสาวภัทราพร หนูสวัสดิ์</p>
+              <p class="text-xs text-galaxy-lavender">ชื่อเล่น: ตาต้า | Tata</p>
+              <p class="text-xs text-galaxy-lavender mt-1">วันเกิด: 20 มิถุนายน 2549 (อายุ 20 ปี)</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Student identity -->
+          <div class="glass-panel p-6 relative flex gap-4 items-start interactive-card">
+            <div class="w-10 h-10 rounded bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-galaxy-gold shrink-0">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs text-purple-400 mb-1 uppercase tracking-wider">Student ID</h4>
+              <p class="text-sm font-semibold mb-1 font-mono">68182110139-7</p>
+              <p class="text-xs text-galaxy-lavender">รหัสนักศึกษาคณะศิลปกรรมสร้างสรรค์</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Faculty and Major -->
+          <div class="glass-panel p-6 relative flex gap-4 items-start interactive-card">
+            <div class="w-10 h-10 rounded bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-galaxy-gold shrink-0">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs text-purple-400 mb-1 uppercase tracking-wider">Education Track</h4>
+              <p class="text-sm font-semibold mb-1">ศิลปกรรมศาสตรบัณฑิต (ศป.บ.)</p>
+              <p class="text-xs text-galaxy-lavender">สาขาการออกแบบสร้างสรรค์</p>
+              <p class="text-xs text-galaxy-lavender">คณะสถาปัตยกรรมศาสตร์และศิลปกรรมสร้างสรรค์</p>
+            </div>
+          </div>
+
+          <!-- Card 4: Institution -->
+          <div class="glass-panel p-6 relative flex gap-4 items-start interactive-card">
+            <div class="w-10 h-10 rounded bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-galaxy-gold shrink-0">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs text-purple-400 mb-1 uppercase tracking-wider">University</h4>
+              <p class="text-sm font-semibold mb-1">มทร.อีสาน (RMUTI)</p>
+              <p class="text-xs text-galaxy-lavender">มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน</p>
+              <p class="text-xs text-galaxy-lavender">ชั้นปีที่ 2 | Sophomore</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Education Timeline Section -->
+  <section id="education" class="relative py-24 border-t border-purple-500/10 bg-galaxy-deep/15">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="mb-20 text-center" data-aos="fade-up">
+        <div class="sr-header-tag justify-center">Pathways</div>
+        <h2 class="text-3xl md:text-4xl font-bold sr-title inline-block">Education Timeline</h2>
+      </div>
+
+      <!-- Vertical Timeline Wrapper -->
+      <div class="relative max-w-4xl mx-auto">
+        <div class="timeline-line"></div>
+
+        <!-- Timeline Step 1 -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 md:gap-12 mb-16 items-start" data-aos="fade-right">
+          <!-- Left side content (only visible on md up, aligned right) -->
+          <div class="hidden md:flex justify-end pr-8 pt-4">
+            <span class="font-mono text-xl text-galaxy-gold bg-purple-950/40 px-4 py-1.5 border border-purple-500/20 rounded">2024 - PRESENT</span>
+          </div>
+          <!-- Centered diamond is absolute -->
+          <div class="timeline-diamond"></div>
+          <!-- Right side content panel -->
+          <div class="pl-10 md:pl-8">
+            <div class="glass-panel p-6 relative">
+              <div class="sr-card-brackets"></div>
+              <span class="inline-block md:hidden font-mono text-xs text-galaxy-gold mb-2">2024 - PRESENT</span>
+              <h3 class="text-lg font-bold text-white mb-2">ระดับปริญญาตรี (ชั้นปีที่ 2)</h3>
+              <p class="text-sm text-galaxy-lavender font-medium mb-2">มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน (มทร.อีสาน)</p>
+              <ul class="text-xs text-[#c0b3df] space-y-1 list-none pl-0">
+                <li class="flex items-center gap-2"><span>◇</span> หลักสูตรศิลปกรรมศาสตรบัณฑิต</li>
+                <li class="flex items-center gap-2"><span>◇</span> คณะสถาปัตยกรรมศาสตร์และศิลปกรรมสร้างสรรค์</li>
+                <li class="flex items-center gap-2"><span>◇</span> สาขาการออกแบบสร้างสรรค์</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Step 2 -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 md:gap-12 mb-16 items-start" data-aos="fade-left">
+          <!-- Left side content (pl-10, visible left on md layout) -->
+          <div class="pl-10 md:pl-0 md:pr-8 md:text-right order-2 md:order-1">
+            <div class="glass-panel p-6 relative">
+              <div class="sr-card-brackets"></div>
+              <span class="inline-block md:hidden font-mono text-xs text-galaxy-gold mb-2">2021 - 2024</span>
+              <h3 class="text-lg font-bold text-white mb-2">ระดับชั้นมัธยมศึกษาตอนปลาย</h3>
+              <p class="text-sm text-galaxy-lavender font-medium mb-2">โรงเรียนมัธยมศึกษาหลักสูตรทั่วไป</p>
+              <p class="text-xs text-[#c0b3df]">
+                ปูพื้นฐานการวาดภาพทฤษฎีสีเบื้องต้น องค์ประกอบศิลป์ และริเริ่มความถนัดในด้านคอมพิวเตอร์กราฟิกและการออกแบบสร้างสรรค์เชิงดิจิทัลอาร์ต
+              </p>
+            </div>
+          </div>
+          <!-- Centered diamond -->
+          <div class="timeline-diamond"></div>
+          <!-- Right side date label on md -->
+          <div class="hidden md:flex justify-start pl-8 pt-4 order-2">
+            <span class="font-mono text-xl text-galaxy-gold bg-purple-950/40 px-4 py-1.5 border border-purple-500/20 rounded">2021 - 2024</span>
+          </div>
+        </div>
+
+        <!-- Timeline Step 3 (Optional extra track representing school background) -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 md:gap-12 mb-4 items-start" data-aos="fade-right">
+          <div class="hidden md:flex justify-end pr-8 pt-4">
+            <span class="font-mono text-xl text-galaxy-gold bg-purple-950/40 px-4 py-1.5 border border-purple-500/20 rounded">BEFORE 2021</span>
+          </div>
+          <div class="timeline-diamond"></div>
+          <div class="pl-10 md:pl-8">
+            <div class="glass-panel p-6 relative">
+              <div class="sr-card-brackets"></div>
+              <span class="inline-block md:hidden font-mono text-xs text-galaxy-gold mb-2">BEFORE 2021</span>
+              <h3 class="text-lg font-bold text-white mb-2">ช่วงค้นหาตัวตนและการฝึกฝนเบื้องต้น</h3>
+              <p class="text-xs text-[#c0b3df]">
+                สะสมทัศนคติด้านศิลปะผ่านงานจิตรกรรม สีน้ำ ภาพสเก็ตช์ด้วยดินสอดำ ค้นพบค่านิยมความชอบในโครงงานไอเดียและงานออกแบบระดับมัธยมศึกษาตอนต้น
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Academic Performance Section -->
+  <section id="performance" class="relative py-24 border-t border-purple-500/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6" data-aos="fade-up">
+        <div class="text-center md:text-left">
+          <div class="sr-header-tag">Data Stats</div>
+          <h2 class="text-3xl md:text-4xl font-bold sr-title">Academic Performance</h2>
+        </div>
+        <!-- Selector Buttons (Star Rail HUD style) -->
+        <div class="flex gap-4 self-center md:self-auto font-mono">
+          <button id="view-radar-btn" class="btn-neon text-xs px-4 py-2">
+            Radar Web
+          </button>
+          <button id="view-gpa-btn" class="btn-gold text-xs px-4 py-2 opacity-50 hover:opacity-100">
+            GPA Summary
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left details: GPA card values -->
+        <div class="lg:col-span-5 flex flex-col gap-6" data-aos="fade-right">
+          <!-- Total GPAX Card -->
+          <div class="glass-panel p-8 relative flex flex-col items-center justify-center text-center overflow-hidden">
+            <!-- Decorative Star Rail stats framework -->
+            <div class="absolute top-2 left-2 text-[10px] text-purple-400/40 font-mono">SYSTEM: GPAX_VER2.0</div>
+            <div class="absolute bottom-2 right-2 text-[10px] text-purple-400/40 font-mono">STATUS: EXCELLENT</div>
+            
+            <h4 class="font-mono text-galaxy-gold tracking-widest text-xs uppercase mb-3">Cumulative GPAX</h4>
+            <span class="text-6xl font-bold font-mono tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-purple-400 animate-pulse">3.58</span>
+            <div class="h-[1.5px] w-36 bg-gradient-to-r from-transparent via-purple-500 to-transparent my-4"></div>
+            <p class="text-xs text-galaxy-lavender">เกรดเฉลี่ยสะสมรวม 2 ภาคเรียน (ปีการศึกษา 2568)</p>
+          </div>
+
+          <!-- Semester Details Cards -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-panel p-5 relative text-center">
+              <h5 class="text-[10px] text-[#c0b3df]/60 font-mono uppercase mb-1">Semester 1 / 2568</h5>
+              <span class="text-2xl font-bold font-mono text-galaxy-gold">3.70</span>
+            </div>
+            <div class="glass-panel p-5 relative text-center">
+              <h5 class="text-[10px] text-[#c0b3df]/60 font-mono uppercase mb-1">Semester 2 / 2568</h5>
+              <span class="text-2xl font-bold font-mono text-galaxy-neon">3.40</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right details: Chart or Detailed GPA progress container -->
+        <div class="lg:col-span-7 glass-panel p-8 relative min-h-[400px] flex items-center justify-center" data-aos="fade-left" data-aos-delay="250">
+          <div class="hud-corner hud-corner-tl"></div>
+          <div class="hud-corner hud-corner-tr"></div>
+          <div class="hud-corner hud-corner-bl"></div>
+          <div class="hud-corner hud-corner-br"></div>
+          
+          <!-- View Container 1: Radar Chart (Active by default) -->
+          <div id="radar-chart-container" class="w-full h-full min-h-[350px] relative flex flex-col justify-between">
+            <div class="w-full h-[320px]">
+              <canvas id="academic-chart"></canvas>
+            </div>
+            <div class="text-[10px] font-mono text-center text-[#c0b3df]/50 mt-2">
+              * ข้อมูลสมรรถนะประเมินโดยใช้อัตราส่วนผลการเรียนในหมวดวิชาการออกแบบกราฟิกและทฤษฎีศิลปกรรม
+            </div>
+          </div>
+
+          <!-- View Container 2: GPA Summary details (Hidden by default) -->
+          <div id="gpa-bars-container" class="w-full hidden flex flex-col gap-6">
+            <h4 class="font-mono text-sm text-galaxy-gold tracking-wider mb-4 flex items-center gap-2">
+              <span>◆</span> GPA PROGRESSION INDICATORS
+            </h4>
+            
+            <!-- Sem 1 Grade -->
+            <div>
+              <div class="flex justify-between text-sm mb-1 font-mono text-[#c0b3df]">
+                <span>ภาคเรียนที่ 1 ปีการศึกษา 2568</span>
+                <span class="text-galaxy-gold font-bold">3.70 / 4.00</span>
+              </div>
+              <div class="w-full h-3 bg-purple-950/50 rounded-full border border-purple-500/20 overflow-hidden">
+                <div class="gpa-bar-fill h-full bg-gradient-to-r from-purple-600 via-galaxy-neon to-yellow-400 transition-all duration-1000 ease-out" style="width: 0%" data-value="3.70"></div>
+              </div>
+            </div>
+
+            <!-- Sem 2 Grade -->
+            <div>
+              <div class="flex justify-between text-sm mb-1 font-mono text-[#c0b3df]">
+                <span>ภาคเรียนที่ 2 ปีการศึกษา 2568</span>
+                <span class="text-galaxy-neon font-bold">3.40 / 4.00</span>
+              </div>
+              <div class="w-full h-3 bg-purple-950/50 rounded-full border border-purple-500/20 overflow-hidden">
+                <div class="gpa-bar-fill h-full bg-gradient-to-r from-purple-600 via-galaxy-neon to-pink-500 transition-all duration-1000 ease-out" style="width: 0%" data-value="3.40"></div>
+              </div>
+            </div>
+
+            <!-- Cumulative GPAX -->
+            <div>
+              <div class="flex justify-between text-sm mb-1 font-mono text-[#c0b3df]">
+                <span>เกรดเฉลี่ยสะสม (GPAX)</span>
+                <span class="text-yellow-300 font-bold">3.58 / 4.00</span>
+              </div>
+              <div class="w-full h-3 bg-purple-950/50 rounded-full border border-purple-500/20 overflow-hidden">
+                <div class="gpa-bar-fill h-full bg-gradient-to-r from-purple-600 to-yellow-300 transition-all duration-1000 ease-out" style="width: 0%" data-value="3.58"></div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-purple-500/5 rounded border border-purple-500/10 text-xs text-galaxy-lavender leading-relaxed mt-4">
+              <strong class="text-white">คำอธิบายประกอบ:</strong> ผลการเรียนอยู่ในเกณฑ์ดีเยี่ยม (เกียรตินิยมอันดับ 1 ในอนาคต) มีผลงานโดดเด่นในหมวดวิชาสร้างสรรค์และแนวคิดทฤษฎีทัศนศิลป์ สะท้อนความมุ่งมั่นและวินัยในการศึกษา
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Creative Skills Section -->
+  <section id="skills" class="relative py-24 border-t border-purple-500/10 bg-galaxy-deep/15">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="mb-20 text-center" data-aos="fade-up">
+        <div class="sr-header-tag justify-center">Attributes</div>
+        <h2 class="text-3xl md:text-4xl font-bold sr-title inline-block">Creative Skills</h2>
+      </div>
+
+      <!-- Skills Cards Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 justify-center">
+        
+        <!-- Skill 1: Graphic Design -->
+        <div class="glass-panel p-6 flex flex-col items-center justify-center text-center relative group interactive-card" data-aos="zoom-in" data-aos-delay="50">
+          <div class="relative w-28 h-28 mb-4">
+            <svg class="skill-ring w-full h-full" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="skillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a855f7" />
+                  <stop offset="100%" stop-color="#d946ef" />
+                </linearGradient>
+              </defs>
+              <circle class="skill-ring-circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="skill-ring-circle" cx="50" cy="50" r="45" data-percent="90"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center font-mono text-lg font-bold">
+              90%
+            </div>
+          </div>
+          <h3 class="font-semibold text-sm text-[#f3ebff] group-hover:text-galaxy-gold transition-colors">Graphic Design</h3>
+        </div>
+
+        <!-- Skill 2: Creative Thinking -->
+        <div class="glass-panel p-6 flex flex-col items-center justify-center text-center relative group interactive-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="relative w-28 h-28 mb-4">
+            <svg class="skill-ring w-full h-full" viewBox="0 0 100 100">
+              <circle class="skill-ring-circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="skill-ring-circle" cx="50" cy="50" r="45" data-percent="95"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center font-mono text-lg font-bold">
+              95%
+            </div>
+          </div>
+          <h3 class="font-semibold text-sm text-[#f3ebff] group-hover:text-galaxy-gold transition-colors">Creative Thinking</h3>
+        </div>
+
+        <!-- Skill 3: Digital Art -->
+        <div class="glass-panel p-6 flex flex-col items-center justify-center text-center relative group interactive-card" data-aos="zoom-in" data-aos-delay="150">
+          <div class="relative w-28 h-28 mb-4">
+            <svg class="skill-ring w-full h-full" viewBox="0 0 100 100">
+              <circle class="skill-ring-circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="skill-ring-circle" cx="50" cy="50" r="45" data-percent="85"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center font-mono text-lg font-bold">
+              85%
+            </div>
+          </div>
+          <h3 class="font-semibold text-sm text-[#f3ebff] group-hover:text-galaxy-gold transition-colors">Digital Art</h3>
+        </div>
+
+        <!-- Skill 4: Illustration -->
+        <div class="glass-panel p-6 flex flex-col items-center justify-center text-center relative group interactive-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="relative w-28 h-28 mb-4">
+            <svg class="skill-ring w-full h-full" viewBox="0 0 100 100">
+              <circle class="skill-ring-circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="skill-ring-circle" cx="50" cy="50" r="45" data-percent="88"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center font-mono text-lg font-bold">
+              88%
+            </div>
+          </div>
+          <h3 class="font-semibold text-sm text-[#f3ebff] group-hover:text-galaxy-gold transition-colors">Illustration</h3>
+        </div>
+
+        <!-- Skill 5: Presentation Design -->
+        <div class="glass-panel p-6 flex flex-col items-center justify-center text-center relative group interactive-card" data-aos="zoom-in" data-aos-delay="250">
+          <div class="relative w-28 h-28 mb-4">
+            <svg class="skill-ring w-full h-full" viewBox="0 0 100 100">
+              <circle class="skill-ring-circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="skill-ring-circle" cx="50" cy="50" r="45" data-percent="92"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center font-mono text-lg font-bold">
+              92%
+            </div>
+          </div>
+          <h3 class="font-semibold text-sm text-[#f3ebff] group-hover:text-galaxy-gold transition-colors">Presentation Design</h3>
+        </div>
+
+        <!-- Skill 6: Photography -->
+        <div class="glass-panel p-6 flex flex-col items-center justify-center text-center relative group interactive-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="relative w-28 h-28 mb-4">
+            <svg class="skill-ring w-full h-full" viewBox="0 0 100 100">
+              <circle class="skill-ring-circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="skill-ring-circle" cx="50" cy="50" r="45" data-percent="80"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center font-mono text-lg font-bold">
+              80%
+            </div>
+          </div>
+          <h3 class="font-semibold text-sm text-[#f3ebff] group-hover:text-galaxy-gold transition-colors">Photography</h3>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Gallery Section -->
+  <section id="gallery" class="relative py-24 border-t border-purple-500/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Header & Filter controls -->
+      <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6" data-aos="fade-up">
+        <div class="text-center md:text-left">
+          <div class="sr-header-tag">Archives</div>
+          <h2 class="text-3xl md:text-4xl font-bold sr-title">Creative Gallery</h2>
+        </div>
+        <!-- Filtering -->
+        <div class="flex flex-wrap gap-3 font-mono text-xs self-center md:self-auto justify-center">
+          <button class="gallery-filter-btn px-4 py-2 border border-purple-500/20 bg-white/5 active text-galaxy-gold rounded transition-all hover:bg-white/10" data-filter="all">All Items</button>
+          <button class="gallery-filter-btn px-4 py-2 border border-purple-500/20 bg-white/5 opacity-60 rounded transition-all hover:bg-white/10" data-filter="graphic">Graphic Design</button>
+          <button class="gallery-filter-btn px-4 py-2 border border-purple-500/20 bg-white/5 opacity-60 rounded transition-all hover:bg-white/10" data-filter="digital">Digital Art</button>
+          <button class="gallery-filter-btn px-4 py-2 border border-purple-500/20 bg-white/5 opacity-60 rounded transition-all hover:bg-white/10" data-filter="photo">Photography</button>
+        </div>
+      </div>
+
+      <!-- Masonry Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Art 1: Graphic Design -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[3/4]" data-category="graphic" data-aos="zoom-in" data-aos-delay="50">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art1.jpg" alt="Graphic Design Poster Layout" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Graphic Design</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Astral HUD Concept</h4>
+              <p class="text-xs text-galaxy-lavender">โปสเตอร์วิทยาศาสตร์แฟนตาซีสไตล์เกมแนว Space Sci-Fi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 2: Digital Art (Space Train) -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[4/3] md:col-span-1" data-category="digital" data-aos="zoom-in" data-aos-delay="100">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art2.jpg" alt="Galaxy Space Train Digital Art" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Digital Art</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Nebula Rail Express</h4>
+              <p class="text-xs text-galaxy-lavender">ภาพจำลองยานอวกาศรถไฟบินข้ามแกนกลางเนบิวล่ากาแล็กซี</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 3: Illustration -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[3/4]" data-category="digital graphic" data-aos="zoom-in" data-aos-delay="150">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art3.jpg" alt="Constellation girl illustration" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Illustration / Art</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Starlight Weaver</h4>
+              <p class="text-xs text-galaxy-lavender">ภาพวาดเด็กหญิงออกแบบและขีดเขียนเส้นดวงดาวบนฟากฟ้า</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 4: Photography -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[4/3]" data-category="photo" data-aos="zoom-in" data-aos-delay="200">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art4.jpg" alt="Futuristic neon city photograph" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Photography</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Reflections of Cyber</h4>
+              <p class="text-xs text-galaxy-lavender">รูปภาพถ่ายเมืองที่สะท้อนแสงไฟนีออนผ่านเงาสะท้อนหยดน้ำฝน</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 5: Space Ticket Mockup -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[3/4]" data-category="graphic" data-aos="zoom-in" data-aos-delay="250">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art5.jpg" alt="Space Ticket Graphic Mockup" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Graphic Design</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Cosmic Ticket Mockup</h4>
+              <p class="text-xs text-galaxy-lavender">การออกแบบตั๋วและบัตรเชิญท่องอวกาศแบบพรีเมียมด้วยลายพิมพ์ฟอยล์ทอง</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 6: Floating Crystals -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[1/1]" data-category="digital" data-aos="zoom-in" data-aos-delay="300">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art6.jpg" alt="Floating Aether Crystals Digital Art" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Digital Art</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Floating Crystals</h4>
+              <p class="text-xs text-galaxy-lavender">ผลงานดิจิทัลอาร์ตคริสตัลอเมทิสต์สีม่วงลอยตัวท่ามกลางฝุ่นละอองเนบิวล่า</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 7: Little Stargazer -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[3/4]" data-category="digital" data-aos="zoom-in" data-aos-delay="350">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art7.jpg" alt="Little Stargazer Illustration" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Illustration / Art</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Little Stargazer</h4>
+              <p class="text-xs text-galaxy-lavender">ภาพวาดดิจิทัลเด็กหญิงสวมชุดอวกาศยืนมองหมู่ดาวบนทางช้างเผือกแบบน่ารัก</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 8: Cyberpunk Quartz -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[4/3]" data-category="photo" data-aos="zoom-in" data-aos-delay="400">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art8.jpg" alt="Cyberpunk Quartz Macro Photography" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Photography</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Cyberpunk Quartz</h4>
+              <p class="text-xs text-galaxy-lavender">ภาพถ่ายมาโครคริสตัลสะท้อนแสงไฟนีออนสลัวให้ความรู้สึกแฟนตาซี Sci-Fi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 9: Express Dashboard UI -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[1/1]" data-category="graphic" data-aos="zoom-in" data-aos-delay="450">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art9.jpg" alt="Express Dashboard UI Design" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Graphic Design</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Express Dashboard</h4>
+              <p class="text-xs text-galaxy-lavender">ผลงานออกแบบแผงควบคุมยานอวกาศ หน้าจอระบบนำทางดาราศาสตร์</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 10: Astral Observatory -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[4/3]" data-category="digital" data-aos="zoom-in" data-aos-delay="500">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art10.jpg" alt="Astral Observatory Concept Art" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Digital Art</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Astral Observatory</h4>
+              <p class="text-xs text-galaxy-lavender">แนวคิดศิลปะทิวทัศน์หอดูดาวชมความอัศจรรย์ของวงแหวนดวงดาวขนาดยักษ์</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art 11: Star Gate Unlocked -->
+        <div class="gallery-item gallery-card glass-panel relative p-2 aspect-[3/4]" data-category="digital graphic" data-aos="zoom-in" data-aos-delay="550">
+          <div class="w-full h-full overflow-hidden relative rounded">
+            <img src="assets/art11.jpg" alt="Star Gate Graphic Pattern" class="w-full h-full object-cover gallery-img">
+            <div class="gallery-overlay">
+              <span class="text-xs text-galaxy-gold font-mono tracking-wider uppercase mb-1">Illustration / Art</span>
+              <h4 class="text-lg font-bold leading-snug mb-2">Star Gate Unlocked</h4>
+              <p class="text-xs text-galaxy-lavender">ลายเส้นกราฟิกแผนภูมิดวงดาวเรืองแสงลวดลายเรขาคณิตคลาสสิก</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Special Section: My Dream Journey Quote -->
+  <section id="special" class="relative py-20 border-t border-purple-500/10 overflow-hidden bg-[#0c061a]">
+    <div class="max-w-5xl mx-auto px-6 relative z-10" data-aos="zoom-in">
+      <div class="glass-panel p-10 md:p-16 relative text-center max-w-4xl mx-auto overflow-hidden">
+        <!-- Corner brackets decoration -->
+        <div class="hud-corner hud-corner-tl"></div>
+        <div class="hud-corner hud-corner-tr"></div>
+        <div class="hud-corner hud-corner-bl"></div>
+        <div class="hud-corner hud-corner-br"></div>
+        
+        <span class="text-4xl md:text-5xl text-galaxy-gold font-serif opacity-30 select-none block mb-2">“</span>
+        
+        <h3 class="font-mono text-sm tracking-[0.25em] text-galaxy-gold uppercase mb-6">My Dream Journey</h3>
+        
+        <p class="text-base md:text-xl font-light italic leading-relaxed text-galaxy-lavender mb-6">
+          "ทุกการออกแบบเริ่มต้นด้วยจินตนาการ ทุกผลงานสร้างสรรค์ล้วนบอกเล่าเรื่องราว ฉันเชื่อว่าความคิดสร้างสรรค์สามารถเปลี่ยนความคิดให้กลายเป็นประสบการณ์ที่มีความหมายได้"
+        </p>
+        
+        <div class="w-16 h-[1.5px] bg-gradient-to-r from-transparent via-galaxy-neon to-transparent mx-auto mb-4"></div>
+        
+        <span class="text-xs font-mono text-purple-400 tracking-widest block uppercase">- Tata Pattaraporn -</span>
+        
+        <span class="text-4xl md:text-5xl text-galaxy-gold font-serif opacity-30 select-none block mt-2">”</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Contact Section -->
+  <section id="contact" class="relative py-24 border-t border-purple-500/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="mb-16 text-center" data-aos="fade-up">
+        <div class="sr-header-tag justify-center">Signal Transmission</div>
+        <h2 class="text-3xl md:text-4xl font-bold sr-title inline-block">Contact Me</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left: Quick Contact panel -->
+        <div class="lg:col-span-5 flex flex-col gap-6" data-aos="fade-right">
+          <div class="glass-panel p-8 relative flex flex-col h-full justify-between">
+            <div class="hud-corner hud-corner-tl"></div>
+            <div class="hud-corner hud-corner-bl"></div>
+            
+            <div>
+              <h3 class="font-mono text-lg text-galaxy-gold mb-4 flex items-center gap-3">
+                <span>◆</span> Transmission Center
+              </h3>
+              <p class="text-xs text-galaxy-lavender leading-relaxed mb-6">
+                หากคุณสนใจร่วมงาน พูดคุย แลกเปลี่ยนไอเดียด้านการออกแบบ หรือสอบถามข้อมูลเพิ่มเติม สามารถเชื่อมต่อสัญญาณติดต่อสัญญาณสื่อสารได้โดยตรงผ่านช่องทางเหล่านี้:
+              </p>
+            </div>
+            
+            <!-- Quick text channels info -->
+            <div class="space-y-4 text-xs font-mono text-[#c0b3df]">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-phone text-galaxy-gold w-5"></i>
+                <span>098-761-1623</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-envelope text-galaxy-neon w-5"></i>
+                <span>Pattaraporn200606@gmail.com</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-location-dot text-purple-400 w-5"></i>
+                <span>RMUTI, Nakhon Ratchasima, Thailand</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Animated Social / Action Links Grid -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4" data-aos="fade-left" data-aos-delay="200">
+          
+          <!-- Call Button -->
+          <a href="tel:0987611623" class="glass-panel p-6 relative flex items-center gap-4 group interactive-card border border-purple-500/20 hover:border-galaxy-gold/60 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-xl text-galaxy-gold group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-galaxy-gold transition-colors">โทรศัพท์ (Call Phone)</h4>
+              <p class="text-xs text-galaxy-lavender">098-761-1623</p>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#c0b3df]/40 ml-auto group-hover:text-galaxy-gold transition-colors"></i>
+          </a>
+
+          <!-- Line Button -->
+          <a href="https://line.me/ti/p/~ketar555k" target="_blank" rel="noopener noreferrer" class="glass-panel p-6 relative flex items-center gap-4 group interactive-card border border-purple-500/20 hover:border-galaxy-neon/60 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-xl text-green-400 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-line"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-galaxy-neon transition-colors">LINE Chat</h4>
+              <p class="text-xs text-galaxy-lavender">ketar555k</p>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#c0b3df]/40 ml-auto group-hover:text-galaxy-neon transition-colors"></i>
+          </a>
+
+          <!-- Facebook Button -->
+          <a href="https://www.facebook.com/pattaraphorn.noosawat" target="_blank" rel="noopener noreferrer" class="glass-panel p-6 relative flex items-center gap-4 group interactive-card border border-purple-500/20 hover:border-blue-400/60 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-xl text-blue-400 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-facebook"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-blue-400 transition-colors">Facebook Messenger</h4>
+              <p class="text-xs text-galaxy-lavender">pattaraphorn Noosawat</p>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#c0b3df]/40 ml-auto group-hover:text-blue-400 transition-colors"></i>
+          </a>
+
+          <!-- Instagram Button -->
+          <a href="https://www.instagram.com/tarta_.bg" target="_blank" rel="noopener noreferrer" class="glass-panel p-6 relative flex items-center gap-4 group interactive-card border border-purple-500/20 hover:border-pink-400/60 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-xl text-pink-400 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-pink-400 transition-colors">Instagram Direct</h4>
+              <p class="text-xs text-galaxy-lavender">tarta_.bg</p>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#c0b3df]/40 ml-auto group-hover:text-pink-400 transition-colors"></i>
+          </a>
+
+          <!-- Email Button -->
+          <a href="mailto:Pattaraporn200606@gmail.com" class="glass-panel p-6 relative flex items-center gap-4 group interactive-card border border-purple-500/20 hover:border-yellow-400/60 transition-colors sm:col-span-2">
+            <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-xl text-galaxy-gold group-hover:scale-110 transition-transform">
+              <i class="fa-regular fa-envelope"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-galaxy-gold transition-colors">ส่งอีเมล (Send Email)</h4>
+              <p class="text-xs text-galaxy-lavender">Pattaraporn200606@gmail.com</p>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#c0b3df]/40 ml-auto group-hover:text-galaxy-gold transition-colors"></i>
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Footer -->
+  <footer class="relative py-12 border-t border-purple-500/10 bg-galaxy-deep overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10 text-center md:text-left">
+      <div>
+        <span class="font-mono text-xs text-galaxy-gold tracking-widest block uppercase mb-1">ASTRAL STATION EXPRESS CODE: 68182110139-7</span>
+        <p class="text-xs text-purple-400/40">© 2026 Pattaraporn Noosawat. All rights reserved.</p>
+      </div>
+      <div class="font-mono text-xs text-purple-400/60 flex items-center gap-3">
+        <span>COORDINATES: X-2006 Y-0620 Z-3700</span>
+        <span>|</span>
+        <span class="text-galaxy-gold"><i class="fa-solid fa-heart text-galaxy-neon animate-pulse"></i> Made with Love and Creativity</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- AOS Animation CDN -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  
+  <!-- Custom JS -->
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Loader Screen Timer
+  const loader = document.getElementById('loader-screen');
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      loader.classList.add('hidden');
+    }, 1200); // Give enough time for Star Rail loading warp feel
+  });
+  
+  // Fallback in case load event takes too long
+  setTimeout(() => {
+    if (!loader.classList.contains('hidden')) {
+      loader.classList.add('hidden');
+    }
+  }, 3000);
+
+  // 2. Custom Cursor
+  const cursorDot = document.querySelector('.cursor-dot');
+  const cursorOutline = document.querySelector('.cursor-outline');
+
+  if (cursorDot && cursorOutline && window.innerWidth > 1024) {
+    let mouseX = 0;
+    let mouseY = 0;
+    let outlineX = 0;
+    let outlineY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+    });
+
+    // Smooth cursor outline delay
+    const animateCursor = () => {
+      let distX = mouseX - outlineX;
+      let distY = mouseY - outlineY;
+      
+      outlineX += distX * 0.15;
+      outlineY += distY * 0.15;
+      
+      cursorOutline.style.left = outlineX + 'px';
+      cursorOutline.style.top = outlineY + 'px';
+      
+      requestAnimationFrame(animateCursor);
+    };
+    animateCursor();
+
+    // Hover effect on links, buttons and interactive elements
+    const hoverables = document.querySelectorAll('a, button, .interactive-card, .gallery-card, input, textarea, label');
+    hoverables.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        document.body.classList.add('cursor-hover');
+      });
+      item.addEventListener('mouseleave', () => {
+        document.body.classList.remove('cursor-hover');
+      });
+    });
+  }
+
+  // 3. Canvas Starfield Background
+  const canvas = document.getElementById('galaxy-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let nebulae = [];
+    let shootingStars = [];
+    const starCount = 180;
+    const nebulaCount = 6;
+    const shootingStarCount = 2;
+    
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initStars();
+      initNebulae();
+      initShootingStars();
+    };
+    
+    class Star {
+      constructor() {
+        this.reset();
+      }
+      
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.8 + 0.2;
+        this.alpha = Math.random();
+        this.twinkleSpeed = Math.random() * 0.015 + 0.005;
+        this.speedX = (Math.random() - 0.5) * 0.1;
+        this.speedY = (Math.random() - 0.5) * 0.1;
+      }
+      
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        
+        // Twinkle
+        this.alpha += this.twinkleSpeed;
+        if (this.alpha > 1 || this.alpha < 0.2) {
+          this.twinkleSpeed = -this.twinkleSpeed;
+        }
+        
+        // Boundary Check
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = '#fff';
+        
+        // Color hue variance (mostly white, some pale purple or light yellow)
+        const rand = Math.random();
+        if (rand > 0.85) {
+          ctx.fillStyle = '#ffe5a3'; // golden star
+        } else if (rand > 0.7) {
+          ctx.fillStyle = '#dbb9ff'; // purple star
+        }
+        
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class CosmicNebula {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 250 + 150; // Larger nebulae
+        this.dx = (Math.random() - 0.5) * 0.04;
+        this.dy = (Math.random() - 0.5) * 0.04;
+        
+        // Richer cosmic colors (lavender, fuchsia, deep space indigo, cyan)
+        const colors = [
+          'rgba(168, 85, 247, 0.05)', // Purple
+          'rgba(217, 70, 239, 0.04)', // Fuchsia
+          'rgba(6, 182, 212, 0.04)',  // Cyan
+          'rgba(99, 102, 241, 0.04)'  // Indigo
+        ];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      
+      update() {
+        this.x += this.dx;
+        this.y += this.dy;
+        
+        if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) this.dx = -this.dx;
+        if (this.y - this.radius < 0 || this.y + this.radius > canvas.height) this.dy = -this.dy;
+      }
+      
+      draw() {
+        ctx.save();
+        const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+        grad.addColorStop(0, this.color);
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class ShootingStar {
+      constructor() {
+        this.reset();
+      }
+      
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height * 0.4; // Start in top portion
+        this.length = Math.random() * 80 + 40;
+        this.speed = Math.random() * 4 + 2;
+        this.angle = Math.PI / 6 + Math.random() * (Math.PI / 12); // Diagonal drop down-right
+        this.alpha = 1;
+        this.opacitySpeed = Math.random() * 0.015 + 0.005;
+      }
+      
+      update() {
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
+        this.alpha -= this.opacitySpeed;
+        
+        if (this.alpha <= 0 || this.x > canvas.width || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      
+      draw() {
+        if (this.alpha <= 0) return;
+        
+        ctx.save();
+        const startX = this.x;
+        const startY = this.y;
+        const endX = this.x - Math.cos(this.angle) * this.length;
+        const endY = this.y - Math.sin(this.angle) * this.length;
+        
+        const grad = ctx.createLinearGradient(startX, startY, endX, endY);
+        grad.addColorStop(0, `rgba(255, 216, 117, ${this.alpha})`); // Golden shooting head
+        grad.addColorStop(0.5, `rgba(217, 70, 239, ${this.alpha * 0.6})`); // Purple middle
+        grad.addColorStop(1, 'transparent');
+        
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    
+    const initStars = () => {
+      stars = [];
+      for (let i = 0; i < starCount; i++) {
+        stars.push(new Star());
+      }
+    };
+    
+    const initNebulae = () => {
+      nebulae = [];
+      for (let i = 0; i < nebulaCount; i++) {
+        nebulae.push(new CosmicNebula());
+      }
+    };
+
+    const initShootingStars = () => {
+      shootingStars = [];
+      for (let i = 0; i < shootingStarCount; i++) {
+        shootingStars.push(new ShootingStar());
+      }
+    };
+    
+    const loop = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      nebulae.forEach(nebula => {
+        nebula.update();
+        nebula.draw();
+      });
+      
+      stars.forEach(star => {
+        star.update();
+        star.draw();
+      });
+
+      shootingStars.forEach(sStar => {
+        sStar.update();
+        sStar.draw();
+      });
+      
+      requestAnimationFrame(loop);
+    };
+    
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    loop();
+  }
+
+  // 4. Dark & Light Mode Toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
+  
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  if (savedTheme === 'light') {
+    document.documentElement.classList.add('light');
+    if (themeIcon) {
+      themeIcon.className = 'fa-solid fa-moon';
+    }
+  } else {
+    document.documentElement.classList.remove('light');
+    if (themeIcon) {
+      themeIcon.className = 'fa-solid fa-sun';
+    }
+  }
+  
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('light');
+      const isLight = document.documentElement.classList.contains('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      
+      if (themeIcon) {
+        themeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+      }
+      
+      // Update chart fonts and colors if toggle occurs
+      updateChartTheme();
+    });
+  }
+
+  // 5. Typing Subtext Effect
+  const words = ["Creative Design Student", "Dream • Create • Inspire"];
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const typeTextElement = document.getElementById('type-text');
+
+  const typeEffect = () => {
+    if (!typeTextElement) return;
+    
+    const currentWord = words[wordIndex];
+    
+    if (isDeleting) {
+      typeTextElement.textContent = currentWord.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typeTextElement.textContent = currentWord.substring(0, charIndex + 1);
+      charIndex++;
+    }
+    
+    let typingSpeed = isDeleting ? 40 : 80;
+    
+    if (!isDeleting && charIndex === currentWord.length) {
+      typingSpeed = 2000; // Pause at end of word
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      typingSpeed = 500; // Pause before starting new word
+    }
+    
+    setTimeout(typeEffect, typingSpeed);
+  };
+  
+  if (typeTextElement) {
+    typeEffect();
+  }
+
+  // 6. Navigation Link Active Tracking on Scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  
+  const handleScroll = () => {
+    const scrollPos = window.scrollY + 120;
+    
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+      
+      if (scrollPos >= top && scrollPos < top + height) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+
+    // Floating Navbar Glassmorphism scroll style
+    const navbar = document.getElementById('main-navbar');
+    if (navbar) {
+      if (window.scrollY > 50) {
+        navbar.classList.add('py-3', 'shadow-2xl');
+        navbar.classList.remove('py-5');
+      } else {
+        navbar.classList.remove('py-3', 'shadow-2xl');
+        navbar.classList.add('py-5');
+      }
+    }
+  };
+  
+  window.addEventListener('scroll', handleScroll);
+  handleScroll();
+
+  // 7. Interactive Skills SVG Progress Circles (Observer)
+  const skillsSection = document.getElementById('skills');
+  const skillCircles = document.querySelectorAll('.skill-ring-circle');
+  
+  const animateSkills = () => {
+    skillCircles.forEach(circle => {
+      const percent = parseInt(circle.getAttribute('data-percent'));
+      // Formula: Dashoffset = Total Length - (Percent / 100 * Total Length)
+      // SVG circle radius is 45, perimeter is 2 * PI * 45 = 282.7 (approx 283)
+      const offset = 283 - (percent / 100 * 283);
+      circle.style.strokeDashoffset = offset;
+    });
+  };
+
+  if (skillsSection && skillCircles.length > 0) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateSkills();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    
+    observer.observe(skillsSection);
+  }
+
+  // 8. Academic Performance Chart (Chart.js)
+  const chartCanvas = document.getElementById('academic-chart');
+  let academicChart = null;
+
+  const getChartColors = () => {
+    const isLight = document.documentElement.classList.contains('light');
+    return {
+      gridColor: isLight ? 'rgba(124, 58, 237, 0.15)' : 'rgba(255, 255, 255, 0.1)',
+      angleLinesColor: isLight ? 'rgba(124, 58, 237, 0.2)' : 'rgba(255, 216, 117, 0.25)',
+      pointLabelColor: isLight ? '#170b30' : '#d0c4ff',
+      textColor: isLight ? '#564a73' : '#bfa5e6',
+      fillColor: isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(168, 85, 247, 0.2)',
+      strokeColor: isLight ? 'rgba(124, 58, 237, 0.8)' : 'rgba(217, 70, 239, 0.85)',
+      pointBorderColor: isLight ? '#ffd875' : '#ffd875',
+      pointBackgroundColor: isLight ? '#7c3aed' : '#a855f7'
+    };
+  };
+
+  const initAcademicChart = () => {
+    if (!chartCanvas) return;
+    
+    const colors = getChartColors();
+    
+    const data = {
+      labels: [
+        'Graphic Design', 
+        'Digital Art & Media', 
+        'Theory of Creative Art', 
+        'Design Presentation', 
+        'Creative Idea Generation', 
+        'Photography Skill'
+      ],
+      datasets: [{
+        label: 'Creative Performance (GPA Mapping)',
+        data: [3.80, 3.75, 3.60, 3.50, 3.85, 3.40], // Mapped Design Area Scores based on GPA ratios
+        backgroundColor: colors.fillColor,
+        borderColor: colors.strokeColor,
+        borderWidth: 2,
+        pointBackgroundColor: colors.pointBackgroundColor,
+        pointBorderColor: colors.pointBorderColor,
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: colors.strokeColor,
+        pointRadius: 4,
+        pointHoverRadius: 6
+      }]
+    };
+
+    const config = {
+      type: 'radar',
+      data: data,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            backgroundColor: 'rgba(9, 5, 20, 0.85)',
+            titleColor: '#ffd875',
+            bodyColor: '#f3ebff',
+            borderColor: 'rgba(168, 85, 247, 0.4)',
+            borderWidth: 1,
+            titleFont: {
+              family: 'Orbitron',
+              size: 13
+            },
+            bodyFont: {
+              family: 'Outfit',
+              size: 13
+            },
+            callbacks: {
+              label: function(context) {
+                return ` Performance Index: ${context.formattedValue} / 4.00`;
+              }
+            }
+          }
+        },
+        scales: {
+          r: {
+            angleLines: {
+              color: colors.angleLinesColor
+            },
+            grid: {
+              color: colors.gridColor
+            },
+            pointLabels: {
+              color: colors.pointLabelColor,
+              font: {
+                family: 'Outfit, Kanit',
+                size: 11,
+                weight: '500'
+              }
+            },
+            ticks: {
+              color: colors.textColor,
+              backdropColor: 'transparent',
+              font: {
+                family: 'Orbitron',
+                size: 10
+              },
+              stepSize: 1.0,
+              min: 0,
+              max: 4.0
+            }
+          }
+        }
+      }
+    };
+
+    academicChart = new Chart(chartCanvas, config);
+  };
+
+  const updateChartTheme = () => {
+    if (!academicChart) return;
+    const colors = getChartColors();
+    
+    academicChart.options.scales.r.angleLines.color = colors.angleLinesColor;
+    academicChart.options.scales.r.grid.color = colors.gridColor;
+    academicChart.options.scales.r.pointLabels.color = colors.pointLabelColor;
+    academicChart.options.scales.r.ticks.color = colors.textColor;
+    
+    academicChart.data.datasets[0].backgroundColor = colors.fillColor;
+    academicChart.data.datasets[0].borderColor = colors.strokeColor;
+    academicChart.data.datasets[0].pointBackgroundColor = colors.pointBackgroundColor;
+    academicChart.data.datasets[0].pointBorderColor = colors.pointBorderColor;
+    
+    academicChart.update();
+  };
+
+  // Switch between radar skill stat web and semester GPAs
+  const viewRadarBtn = document.getElementById('view-radar-btn');
+  const viewGpaBtn = document.getElementById('view-gpa-btn');
+  const radarContainer = document.getElementById('radar-chart-container');
+  const gpaContainer = document.getElementById('gpa-bars-container');
+
+  if (viewRadarBtn && viewGpaBtn && radarContainer && gpaContainer) {
+    viewRadarBtn.addEventListener('click', () => {
+      radarContainer.classList.remove('hidden');
+      gpaContainer.classList.add('hidden');
+      viewRadarBtn.className = 'btn-neon text-xs px-4 py-2';
+      viewGpaBtn.className = 'btn-gold text-xs px-4 py-2 opacity-50 hover:opacity-100';
+    });
+
+    viewGpaBtn.addEventListener('click', () => {
+      radarContainer.classList.add('hidden');
+      gpaContainer.classList.remove('hidden');
+      viewGpaBtn.className = 'btn-gold text-xs px-4 py-2';
+      viewRadarBtn.className = 'btn-neon text-xs px-4 py-2 opacity-50 hover:opacity-100';
+      
+      // Animate Bar indicators inside GPA container
+      setTimeout(() => {
+        const barWidths = document.querySelectorAll('.gpa-bar-fill');
+        barWidths.forEach(bar => {
+          const val = bar.getAttribute('data-value');
+          // Map grade 0-4.00 to percentage 0-100%
+          const pct = (parseFloat(val) / 4.00) * 100;
+          bar.style.width = pct + '%';
+        });
+      }, 100);
+    });
+  }
+
+  // Initialize the chart
+  initAcademicChart();
+
+  // 9. Gallery Filtering Logic
+  const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  
+  if (filterBtns.length > 0 && galleryItems.length > 0) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active buttons styling
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'border-opacity-100', 'text-yellow-400');
+          b.classList.add('opacity-60');
+        });
+        btn.classList.add('active', 'text-yellow-400');
+        btn.classList.remove('opacity-60');
+        
+        const filterValue = btn.getAttribute('data-filter');
+        
+        galleryItems.forEach(item => {
+          if (filterValue === 'all') {
+            item.style.display = 'block';
+            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+          } else {
+            const categories = item.getAttribute('data-category').split(' ');
+            if (categories.includes(filterValue)) {
+              item.style.display = 'block';
+              setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+            } else {
+              item.style.opacity = '0';
+              item.style.transform = 'scale(0.8)';
+              setTimeout(() => { item.style.display = 'none'; }, 300);
+            }
+          }
+        });
+      });
+    });
+  }
+
+  // 10. AOS Animation trigger setup
+  if (typeof AOS !== 'undefined') {
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out-cubic',
+      once: true,
+      mirror: false,
+      anchorPlacement: 'top-bottom'
+    });
+  }
+});
+
+</script>
+  <script>
+    // Extra window scroll tracker for navbar scrollbar indicator
+    window.addEventListener('scroll', () => {
+      const scrollBar = document.getElementById('scroll-bar');
+      if (scrollBar) {
+        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        scrollBar.style.width = scrolled + '%';
+      }
+    });
+  </script>
+</body>
+</html>
